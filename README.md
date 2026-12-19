@@ -85,3 +85,20 @@ gbro-collage-broll/
 
 **能换视频模型吗？**
 默认固定 `gemini-omni-flash-preview`，明确指定其他模型时才切换。
+
+
+## Environments
+
+gbro-collage-broll operates three environments.
+
+| Env | Purpose | Deploy | Data | URL |
+|-----|---------|--------|------|-----|
+| **dev** | Day-to-day dev | On every push | Fresh seed data | dev.gbro-collage-broll.example.com |
+| **staging** | Pre-prod verification | On merge to main | Production copy (anonymized) | staging.gbro-collage-broll.example.com |
+| **production** | Live service | On tagged release | Real | gbro-collage-broll.example.com |
+
+### Promotion Flow
+`dev → staging` (auto on merge) → manual approval → `production` (on tag)
+
+### Secrets Management
+All secrets in environment variables — never hardcoded. Rotate quarterly via Vault.
